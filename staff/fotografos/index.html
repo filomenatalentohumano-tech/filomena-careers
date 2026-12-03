@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotógrafos · Staff Core · Filomena Studio</title>
+<meta name="description" content="Postula a Filomena Studio: Fotógrafos · Staff Core.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root{ --gray:#DBDBDB; --muted:#6b6b6b; --error:#D11A2A; }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#fff;color:#000;font-family:"DM Sans",system-ui,sans-serif}
+  body{min-height:100vh;overflow-x:hidden}
+  a{color:#000}
+
+  header{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid #000}
+  header a{display:flex;align-items:center;text-decoration:none}
+  .logo{height:22px;display:block}
+  .logo-text{font-weight:700;font-size:22px;letter-spacing:.5px;color:#000}
+  .rayo{width:28px;height:28px}
+
+  .progress{display:flex;border-bottom:1px solid #000}
+  .progress span{flex:1;padding:12px 8px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-align:center;color:#9a9a9a;border-right:1px solid #000;transition:all .25s}
+  .progress span:last-child{border-right:0}
+  .progress span.on{color:#fff;background:#000;border-right-color:#fff}
+  .progress span.on:last-child{border-right:0}
+
+  main{max-width:640px;margin:0 auto;padding:44px 24px 56px}
+  .step{display:none;animation:fade .35s ease}
+  .step.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+  .eyebrow svg{width:16px;height:16px}
+  h1{font-size:44px;line-height:1;font-weight:700;text-transform:uppercase;letter-spacing:-1px;margin:0 0 20px}
+  h2{font-size:20px;font-weight:700;line-height:1.3;margin:0 0 6px}
+  .lead{font-size:16px;line-height:1.55;color:#222;margin:0 0 14px}
+  .sub{font-size:15px;color:var(--muted);margin:0}
+  .hint{color:var(--muted);font-size:14px;line-height:1.45;margin:0 0 14px}
+
+  .block{border-top:1px solid #000;margin:34px calc(50% - 50vw) 0;padding:30px calc(50vw - 50%) 0}
+  .q{margin-bottom:30px}
+  .label{display:block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px}
+  .field{position:relative;margin-bottom:18px}
+  input[type=text],input[type=email],input[type=tel],input[type=number],input[type=url],textarea{
+    width:100%;border:1px solid #000;border-radius:0;background:#fff;font:inherit;font-size:16px;color:#000;
+    padding:15px 16px;outline:none;transition:box-shadow .15s;-webkit-appearance:none
+  }
+  textarea{min-height:170px;resize:vertical;line-height:1.45}
+  input::placeholder,textarea::placeholder{color:#a3a3a3}
+  input:not([type=range]):not([type=checkbox]):focus,textarea:focus{box-shadow:4px 4px 0 #000}
+  .with-icon input{padding-left:46px}
+  .with-icon svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px}
+  .prefix input{padding-left:46px}
+  .prefix .pre{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-weight:700}
+  .invalid{border-color:var(--error)!important;box-shadow:4px 4px 0 #ffd3d8!important}
+  .err{color:var(--error);font-size:13px;margin:6px 0 0;display:none}
+  .err.show{display:block}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+
+  .check{display:flex;gap:12px;align-items:center;cursor:pointer;font-size:14px;margin-top:4px}
+  .check input{appearance:none;flex:none;width:22px;height:22px;border:1px solid #000;border-radius:0;margin:0;cursor:pointer;display:grid;place-content:center;background:#fff}
+  .check input:checked{background:#000}
+  .check input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .check a{text-underline-offset:3px}
+
+  .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));border-top:1px solid #000;border-left:1px solid #000}
+  .chips label{cursor:pointer;border-right:1px solid #000;border-bottom:1px solid #000}
+  .chips input{position:absolute;opacity:0;pointer-events:none}
+  .chips span{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px;font-size:14px;user-select:none;transition:background .15s}
+  .chips span::after{content:"";width:14px;height:14px;border:1px solid #000;flex:none}
+  .chips label:hover span{background:#f3f3f3}
+  .chips input:checked+span{background:#000;color:#fff}
+  .chips input:checked+span::after{background:#fff;border-color:#fff}
+  .chips input:focus-visible+span{outline:2px solid #000;outline-offset:-4px}
+  .chips.list{grid-template-columns:1fr}
+  .chips input[type=radio]+span::after{border-radius:50%}
+
+  .slider{padding-top:38px;position:relative}
+  .slider input{width:100%;appearance:none;height:4px;background:linear-gradient(#000,#000) 0/var(--p,0%) 100% no-repeat,var(--gray);outline:none;margin:10px 0}
+  .slider input::-webkit-slider-thumb{appearance:none;width:24px;height:24px;background:#000;border:1px solid #000;cursor:pointer}
+  .slider input::-moz-range-thumb{width:22px;height:22px;background:#000;border:1px solid #000;border-radius:0;cursor:pointer}
+  .bubble{position:absolute;top:0;transform:translateX(-50%);background:#000;color:#fff;font-size:13px;font-weight:700;padding:4px 9px}
+  .scale{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+
+  .btns{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:36px}
+  .btns.single{grid-template-columns:1fr}
+  button{font:inherit;font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;border:1px solid #000;border-radius:0;padding:18px 20px;cursor:pointer;transition:transform .1s,background .15s;display:flex;align-items:center;justify-content:center;gap:10px}
+  button:active{transform:translateY(1px)}
+  .primary{background:#000;color:#fff}
+  .primary:hover{background:#222}
+  .primary svg{width:16px;height:16px}
+  .ghost{background:var(--gray);color:#000}
+  .ghost:hover{background:#cfcfcf}
+  button:disabled{opacity:.6;cursor:wait}
+
+  .done{margin:-44px calc(50% - 50vw) -56px}
+  .done .top{background:#000;color:#fff;padding:64px max(24px,calc(50vw - 296px)) 48px}
+  .done .top h1{font-size:46px;margin:18px 0 0}
+  .done .check-ico{width:58px;height:58px}
+  .done .msg{padding:30px max(24px,calc(50vw - 296px))}
+  .done .strip{border-top:1px solid #000;border-bottom:1px solid #000;padding:16px max(24px,calc(50vw - 296px));font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;display:flex;align-items:center;gap:10px;text-decoration:none}
+  .done .strip:hover{background:#000;color:#fff}
+  .done .strip svg{width:18px;height:18px}
+  .done .strip:hover path{fill:#fff}
+
+  dialog{max-width:520px;border:1px solid #000;border-radius:0;padding:28px;line-height:1.55;font-size:15px;background:#fff;color:#000}
+  dialog::backdrop{background:#000a}
+  dialog h3{margin-top:0;text-transform:uppercase;letter-spacing:2px;font-size:14px}
+
+  @media (max-width:520px){
+    h1{font-size:36px}
+    .row{grid-template-columns:1fr}
+    .chips{grid-template-columns:1fr 1fr}
+    .chips.list{grid-template-columns:1fr}
+    .progress span{font-size:10px;letter-spacing:1px}
+  }
+</style>
+
+</head>
+<body>
+<header>
+  <a href="/staff" aria-label="Volver a Careers"><img class="logo" src="/assets/logo-filomena.png" alt="FILOMENA" onerror="this.outerHTML='<span class=&quot;logo-text&quot;>FILOMENA</span>'"></a>
+  <svg class="rayo" viewBox="0 0 150 150" aria-hidden="true"><path fill="#000" d="M25.1,76.67c.06-1.57,3-4.01,4.01-5,2.57-2.5,5.48-4.71,7.46-7.74,1.79-2.74,3.99-5.46,6.02-8.07s3.08-5.97,5.3-8.42c3.19-3.52,5.26-7.71,7.9-11.61,1.89-2.79,3.91-6.38,6.2-8.82,1.91-2.04,3.1-4.88,4.42-7.39,5.04-9.56,11.43-16.27,22.68-17.35,3.28-.31,6.43-.49,9.68-.81,3.15-.31,6.56-.34,9.7-.19,3.98.19,7.94-.18,11.92.21,1.1.11,4.83-.89,4.47,1.34-.23,1.39-4.52,2.6-5.6,3.3-5.02,3.24-10.08,6.79-14.57,10.75-2.82,2.49-4.68,5.95-6.84,8.88-2.21,3.01-4.46,5.97-6.59,9.03-2.33,3.36-6.5,9.54-7.63,13.47,6.53.64,13.78-1.25,20.43-1.57,4.72-.23,9.28-.68,14.04-.45.13,0,.23.11.24.24.11,2.86-4.4,5.55-6.15,7.21-3.7,3.5-7.21,7.3-10.7,11.02-7.38,7.86-14.48,15.99-22.14,23.58-1.78,1.76-3.03,4.17-4.68,6.16-1.53,1.85-2.33,3.94-3.63,5.89-1.51,2.27-3.38,3.87-4.77,6.28-2.51,4.38-6.25,7.86-9.19,11.95-1.24,1.73-3.01,2.81-4.45,4.29-1.38,1.42-2.1,3.38-3.55,4.72-2.1,1.93-2.92,3.28-4.43,5.64-1.42,2.2-3.91,3.54-5.48,5.73-2.48,3.45-7.63,9.37-12.03,9.86-.97-3.56,1.01-7.74,2.22-11,1.77-4.77,3.62-9.5,5.68-14.16,1.6-3.63,2.96-7.12,4.28-10.82,1.06-2.99,1.97-6.68,4.29-9,3.11-6.88,6.21-13.76,9.32-20.65.7-1.54,4.12-6.5,3.53-8.27-.56-1.67-2.73-.84-4.14-.75-7.17.48-14.49,2.22-21.63,3.21-1.17.16-4.13.93-5.14.18-.31-.23-.44-.54-.43-.88Z"/></svg>
+</header>
+<div class="progress" aria-hidden="true"><span class="on">01 · Datos</span><span>02 · Trabajo</span><span>03 · Tú</span></div>
+
+<main>
+  <form id="form" data-form="fotografos" novalidate>
+    <section class="step active" data-step="1">
+      <p class="eyebrow"><svg viewBox="0 0 150 150" aria-hidden="true"><path fill="#000" d="M25.1,76.67c.06-1.57,3-4.01,4.01-5,2.57-2.5,5.48-4.71,7.46-7.74,1.79-2.74,3.99-5.46,6.02-8.07s3.08-5.97,5.3-8.42c3.19-3.52,5.26-7.71,7.9-11.61,1.89-2.79,3.91-6.38,6.2-8.82,1.91-2.04,3.1-4.88,4.42-7.39,5.04-9.56,11.43-16.27,22.68-17.35,3.28-.31,6.43-.49,9.68-.81,3.15-.31,6.56-.34,9.7-.19,3.98.19,7.94-.18,11.92.21,1.1.11,4.83-.89,4.47,1.34-.23,1.39-4.52,2.6-5.6,3.3-5.02,3.24-10.08,6.79-14.57,10.75-2.82,2.49-4.68,5.95-6.84,8.88-2.21,3.01-4.46,5.97-6.59,9.03-2.33,3.36-6.5,9.54-7.63,13.47,6.53.64,13.78-1.25,20.43-1.57,4.72-.23,9.28-.68,14.04-.45.13,0,.23.11.24.24.11,2.86-4.4,5.55-6.15,7.21-3.7,3.5-7.21,7.3-10.7,11.02-7.38,7.86-14.48,15.99-22.14,23.58-1.78,1.76-3.03,4.17-4.68,6.16-1.53,1.85-2.33,3.94-3.63,5.89-1.51,2.27-3.38,3.87-4.77,6.28-2.51,4.38-6.25,7.86-9.19,11.95-1.24,1.73-3.01,2.81-4.45,4.29-1.38,1.42-2.1,3.38-3.55,4.72-2.1,1.93-2.92,3.28-4.43,5.64-1.42,2.2-3.91,3.54-5.48,5.73-2.48,3.45-7.63,9.37-12.03,9.86-.97-3.56,1.01-7.74,2.22-11,1.77-4.77,3.62-9.5,5.68-14.16,1.6-3.63,2.96-7.12,4.28-10.82,1.06-2.99,1.97-6.68,4.29-9,3.11-6.88,6.21-13.76,9.32-20.65.7-1.54,4.12-6.5,3.53-8.27-.56-1.67-2.73-.84-4.14-.75-7.17.48-14.49,2.22-21.63,3.21-1.17.16-4.13.93-5.14.18-.31-.23-.44-.54-.43-.88Z"/></svg>Staff Core · Fotógrafos</p>
+      <h1>Shoot<br>with us</h1>
+      <p class="lead">En Filomena hacemos fotografía, producción audiovisual y digital, conectando personas a través de la comunicación y la fotografía.</p>
+      <p class="lead">Buscamos fotógrafos jóvenes, proactivos, apasionados por la fotografía y con dominio de herramientas digitales.</p>
+      <p class="lead">Ofrecemos capacitación, un gran ambiente de equipo y pago al finalizar cada evento.</p>
+      <p class="sub">Por favor, llena el siguiente formulario para conocerte.</p>
+      <div class="block">
+        <div class="row">
+          <div class="field"><label class="label" for="nombre">Nombre*</label><input id="nombre" type="text" name="nombre" placeholder="" required autocomplete="given-name"><p class="err">Completa tu nombre.</p></div>
+          <div class="field"><label class="label" for="apellido">Apellido*</label><input id="apellido" type="text" name="apellido" placeholder="" required autocomplete="family-name"><p class="err">Completa tu apellido.</p></div>
+        </div>
+        <div class="field"><label class="label" for="email">Email*</label><input id="email" type="email" name="email" placeholder="tu@correo.com" required autocomplete="email"><p class="err">Ingresa un email válido.</p></div>
+        <div class="row">
+          <div class="field"><label class="label" for="telefono">Teléfono / WhatsApp*</label><input id="telefono" type="tel" name="telefono" placeholder="+51 999 999 999" required autocomplete="tel" inputmode="tel" pattern="^\+?[\d\s()-]{7,20}$"><p class="err">Ingresa un número válido.</p></div>
+          <div class="field"><label class="label" for="edad">Edad*</label><input id="edad" type="number" name="edad" placeholder="" required min="16" max="80" inputmode="numeric"><p class="err">Ingresa tu edad.</p></div>
+        </div>
+        <div class="field"><label class="label" for="instagram">Perfil de Instagram*</label><div class="with-icon" style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#000"/></svg><input id="instagram" type="text" name="instagram" placeholder="@usuario" required></div><p class="err">Déjanos tu Instagram.</p></div>
+        <label class="check"><input type="checkbox" name="terminos" value="Sí" required><span><a href="#" class="openTerms">Acepto los términos de uso de datos personales</a></span></label><p class="err" id="termsErr">Debes aceptar los términos para continuar.</p>
+      </div>
+      <div class="btns single"><button type="button" class="primary" data-next>Siguiente <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </section>
+
+    <section class="step" data-step="2">
+      <p class="eyebrow"><svg viewBox="0 0 150 150" aria-hidden="true"><path fill="#000" d="M25.1,76.67c.06-1.57,3-4.01,4.01-5,2.57-2.5,5.48-4.71,7.46-7.74,1.79-2.74,3.99-5.46,6.02-8.07s3.08-5.97,5.3-8.42c3.19-3.52,5.26-7.71,7.9-11.61,1.89-2.79,3.91-6.38,6.2-8.82,1.91-2.04,3.1-4.88,4.42-7.39,5.04-9.56,11.43-16.27,22.68-17.35,3.28-.31,6.43-.49,9.68-.81,3.15-.31,6.56-.34,9.7-.19,3.98.19,7.94-.18,11.92.21,1.1.11,4.83-.89,4.47,1.34-.23,1.39-4.52,2.6-5.6,3.3-5.02,3.24-10.08,6.79-14.57,10.75-2.82,2.49-4.68,5.95-6.84,8.88-2.21,3.01-4.46,5.97-6.59,9.03-2.33,3.36-6.5,9.54-7.63,13.47,6.53.64,13.78-1.25,20.43-1.57,4.72-.23,9.28-.68,14.04-.45.13,0,.23.11.24.24.11,2.86-4.4,5.55-6.15,7.21-3.7,3.5-7.21,7.3-10.7,11.02-7.38,7.86-14.48,15.99-22.14,23.58-1.78,1.76-3.03,4.17-4.68,6.16-1.53,1.85-2.33,3.94-3.63,5.89-1.51,2.27-3.38,3.87-4.77,6.28-2.51,4.38-6.25,7.86-9.19,11.95-1.24,1.73-3.01,2.81-4.45,4.29-1.38,1.42-2.1,3.38-3.55,4.72-2.1,1.93-2.92,3.28-4.43,5.64-1.42,2.2-3.91,3.54-5.48,5.73-2.48,3.45-7.63,9.37-12.03,9.86-.97-3.56,1.01-7.74,2.22-11,1.77-4.77,3.62-9.5,5.68-14.16,1.6-3.63,2.96-7.12,4.28-10.82,1.06-2.99,1.97-6.68,4.29-9,3.11-6.88,6.21-13.76,9.32-20.65.7-1.54,4.12-6.5,3.53-8.27-.56-1.67-2.73-.84-4.14-.75-7.17.48-14.49,2.22-21.63,3.21-1.17.16-4.13.93-5.14.18-.31-.23-.44-.54-.43-.88Z"/></svg>Tu trabajo</p>
+      <div class="q">
+        <h2>¿Qué días tienes disponibilidad para trabajos puntuales?</h2>
+        <p class="hint">Los eventos pueden ser entre semana o fines de semana.</p>
+        <div class="chips " data-required><label><input type="checkbox" name="dias" value="Lunes"><span>Lunes</span></label><label><input type="checkbox" name="dias" value="Martes"><span>Martes</span></label><label><input type="checkbox" name="dias" value="Miércoles"><span>Miércoles</span></label><label><input type="checkbox" name="dias" value="Jueves"><span>Jueves</span></label><label><input type="checkbox" name="dias" value="Viernes"><span>Viernes</span></label><label><input type="checkbox" name="dias" value="Sábado"><span>Sábado</span></label><label><input type="checkbox" name="dias" value="Domingo"><span>Domingo</span></label></div><p class="err">Elige al menos una opción.</p>
+        <div class="field" style="margin-top:18px"><div class="field"><label class="label" for="horario">¿Desde qué hora puedes empezar?</label><input id="horario" type="text" name="horario" placeholder="Ej. Entre semana desde las 6 p. m.; fines de semana todo el día" ><p class="err">Completa este campo.</p></div></div>
+      </div>
+      <div class="block q"><h2>Del 1 al 5, ¿cómo es tu manejo de cámaras DSLR o mirrorless?</h2><div class="slider"><span class="bubble">3</span><input type="range" name="camaras" min="1" max="5" value="3" aria-label="Del 1 al 5, ¿cómo es tu manejo de cámaras DSLR o mirrorless?"><div class="scale"><span>1 · Poco dominio</span><span>5 · Excelente</span></div></div></div>
+      <div class="block q"><h2>Del 1 al 5, ¿cómo es tu manejo de iluminación de estudio (flashes y modificadores de luz)?</h2><div class="slider"><span class="bubble">1</span><input type="range" name="iluminacion" min="1" max="5" value="1" aria-label="Del 1 al 5, ¿cómo es tu manejo de iluminación de estudio (flashes y modificadores de luz)?"><div class="scale"><span>1 · Poco dominio</span><span>5 · Excelente</span></div></div></div>
+      <div class="block">
+        <div class="row">
+          <div class="field"><label class="label" for="carrera">Carrera o especialidad</label><input id="carrera" type="text" name="carrera" placeholder="Ej. Fotografía, Comunicaciones…" ><p class="err">Completa este campo.</p></div>
+          <div class="field"><label class="label" for="institucion">Institución educativa</label><input id="institucion" type="text" name="institucion" placeholder="Universidad / instituto" ><p class="err">Completa este campo.</p></div>
+        </div>
+      </div>
+      <div class="block">
+        <h2>Muéstranos tu trabajo.</h2>
+        <p class="hint">Link a tu portafolio, Instagram de fotos o una carpeta de Google Drive con trabajos recientes.</p>
+        <div class="field"><label class="label" for="portafolio">Link al portafolio*</label><input id="portafolio" type="url" name="portafolio" placeholder="https://" required ><p class="err">Pega un link válido (empieza con https://).</p></div>
+        <div class="field"><label class="label" for="cv">Link a tu CV (opcional)</label><input id="cv" type="url" name="cv" placeholder="https://" ><p class="err">Pega un link válido (empieza con https://).</p></div>
+      </div>
+      <div class="btns"><button type="button" class="ghost" data-back>Atrás</button><button type="button" class="primary" data-next>Siguiente <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </section>
+
+    <section class="step" data-step="3">
+      <p class="eyebrow"><svg viewBox="0 0 150 150" aria-hidden="true"><path fill="#000" d="M25.1,76.67c.06-1.57,3-4.01,4.01-5,2.57-2.5,5.48-4.71,7.46-7.74,1.79-2.74,3.99-5.46,6.02-8.07s3.08-5.97,5.3-8.42c3.19-3.52,5.26-7.71,7.9-11.61,1.89-2.79,3.91-6.38,6.2-8.82,1.91-2.04,3.1-4.88,4.42-7.39,5.04-9.56,11.43-16.27,22.68-17.35,3.28-.31,6.43-.49,9.68-.81,3.15-.31,6.56-.34,9.7-.19,3.98.19,7.94-.18,11.92.21,1.1.11,4.83-.89,4.47,1.34-.23,1.39-4.52,2.6-5.6,3.3-5.02,3.24-10.08,6.79-14.57,10.75-2.82,2.49-4.68,5.95-6.84,8.88-2.21,3.01-4.46,5.97-6.59,9.03-2.33,3.36-6.5,9.54-7.63,13.47,6.53.64,13.78-1.25,20.43-1.57,4.72-.23,9.28-.68,14.04-.45.13,0,.23.11.24.24.11,2.86-4.4,5.55-6.15,7.21-3.7,3.5-7.21,7.3-10.7,11.02-7.38,7.86-14.48,15.99-22.14,23.58-1.78,1.76-3.03,4.17-4.68,6.16-1.53,1.85-2.33,3.94-3.63,5.89-1.51,2.27-3.38,3.87-4.77,6.28-2.51,4.38-6.25,7.86-9.19,11.95-1.24,1.73-3.01,2.81-4.45,4.29-1.38,1.42-2.1,3.38-3.55,4.72-2.1,1.93-2.92,3.28-4.43,5.64-1.42,2.2-3.91,3.54-5.48,5.73-2.48,3.45-7.63,9.37-12.03,9.86-.97-3.56,1.01-7.74,2.22-11,1.77-4.77,3.62-9.5,5.68-14.16,1.6-3.63,2.96-7.12,4.28-10.82,1.06-2.99,1.97-6.68,4.29-9,3.11-6.88,6.21-13.76,9.32-20.65.7-1.54,4.12-6.5,3.53-8.27-.56-1.67-2.73-.84-4.14-.75-7.17.48-14.49,2.22-21.63,3.21-1.17.16-4.13.93-5.14.18-.31-.23-.44-.54-.43-.88Z"/></svg>Último paso</p>
+      <h2 style="font-size:26px;margin-bottom:8px">¿Qué entiendes que hace Filomena y por qué quieres unirte al equipo?</h2>
+      <p class="hint">En tus propias palabras.</p>
+      <div class="field"><textarea id="motivacion" name="motivacion" placeholder="Cuéntanos sobre ti, tu estilo y qué te motiva…" required></textarea><p class="err">Cuéntanos un poco antes de continuar.</p></div>
+      <div class="block">
+        <h2>¿Cómo invitarías a una persona tímida a tomarse una foto?</h2>
+        <p class="hint">Describe qué le dirías o harías.</p>
+        <div class="field"><textarea id="timida" name="timida" placeholder="Ej. Me acercaría con…" required></textarea><p class="err">Cuéntanos un poco antes de continuar.</p></div>
+      </div>
+      <div class="block q">
+        <h2>¿Con cuál te identificas más?</h2>
+        <p class="hint">Elige solo una.</p>
+        <div class="chips list" data-required><label><input type="radio" name="identifica" value="Comunicativo/a: disfruto conversar e interactuar con las personas"><span>Comunicativo/a: disfruto conversar e interactuar con las personas</span></label><label><input type="radio" name="identifica" value="Creativo/a: suelo aportar ideas que suman valor"><span>Creativo/a: suelo aportar ideas que suman valor</span></label><label><input type="radio" name="identifica" value="Colaborativo/a: ayudo a los demás y trabajo bien en equipo"><span>Colaborativo/a: ayudo a los demás y trabajo bien en equipo</span></label><label><input type="radio" name="identifica" value="Proactivo/a: tomo la iniciativa, aprendo rápido y me adapto al cambio"><span>Proactivo/a: tomo la iniciativa, aprendo rápido y me adapto al cambio</span></label></div><p class="err">Elige una opción.</p>
+      </div>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <p class="err" id="sendErr">No pudimos enviar tus respuestas. Revisa tu conexión e inténtalo de nuevo.</p>
+      <div class="btns"><button type="button" class="ghost" data-back>Atrás</button><button type="submit" class="primary" id="submitBtn">Enviar respuestas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </section>
+
+    <section class="step done" data-step="4">
+      <div class="top">
+        <svg class="check-ico" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4"><path d="M12 33l13 13 27-28"/></svg>
+        <h1>¡Gracias,<br><span id="firstName"></span>!</h1>
+      </div>
+      <p class="msg lead" style="padding-bottom:0">Recibimos muchas solicitudes y analizamos cada perfil con atención. Si hay un buen fit, nos comunicaremos contigo.</p>
+      <p class="msg lead" style="padding-top:0">Recuerda siempre mantener tu portafolio actualizado y postular regularmente.</p>
+      <a class="strip" href="/staff"><svg viewBox="0 0 150 150" aria-hidden="true"><path fill="#000" d="M25.1,76.67c.06-1.57,3-4.01,4.01-5,2.57-2.5,5.48-4.71,7.46-7.74,1.79-2.74,3.99-5.46,6.02-8.07s3.08-5.97,5.3-8.42c3.19-3.52,5.26-7.71,7.9-11.61,1.89-2.79,3.91-6.38,6.2-8.82,1.91-2.04,3.1-4.88,4.42-7.39,5.04-9.56,11.43-16.27,22.68-17.35,3.28-.31,6.43-.49,9.68-.81,3.15-.31,6.56-.34,9.7-.19,3.98.19,7.94-.18,11.92.21,1.1.11,4.83-.89,4.47,1.34-.23,1.39-4.52,2.6-5.6,3.3-5.02,3.24-10.08,6.79-14.57,10.75-2.82,2.49-4.68,5.95-6.84,8.88-2.21,3.01-4.46,5.97-6.59,9.03-2.33,3.36-6.5,9.54-7.63,13.47,6.53.64,13.78-1.25,20.43-1.57,4.72-.23,9.28-.68,14.04-.45.13,0,.23.11.24.24.11,2.86-4.4,5.55-6.15,7.21-3.7,3.5-7.21,7.3-10.7,11.02-7.38,7.86-14.48,15.99-22.14,23.58-1.78,1.76-3.03,4.17-4.68,6.16-1.53,1.85-2.33,3.94-3.63,5.89-1.51,2.27-3.38,3.87-4.77,6.28-2.51,4.38-6.25,7.86-9.19,11.95-1.24,1.73-3.01,2.81-4.45,4.29-1.38,1.42-2.1,3.38-3.55,4.72-2.1,1.93-2.92,3.28-4.43,5.64-1.42,2.2-3.91,3.54-5.48,5.73-2.48,3.45-7.63,9.37-12.03,9.86-.97-3.56,1.01-7.74,2.22-11,1.77-4.77,3.62-9.5,5.68-14.16,1.6-3.63,2.96-7.12,4.28-10.82,1.06-2.99,1.97-6.68,4.29-9,3.11-6.88,6.21-13.76,9.32-20.65.7-1.54,4.12-6.5,3.53-8.27-.56-1.67-2.73-.84-4.14-.75-7.17.48-14.49,2.22-21.63,3.21-1.17.16-4.13.93-5.14.18-.31-.23-.44-.54-.43-.88Z"/></svg>Ver otras convocatorias</a>
+    </section>
+  </form>
+</main>
+
+<dialog id="terms">
+  <h3>Uso de datos personales</h3>
+  <p>Filomena Studio usará los datos que nos compartes (nombre, contacto, edad, redes, portafolio y respuestas) únicamente para evaluar tu perfil y contactarte sobre oportunidades de trabajo. No compartimos tu información con terceros.</p>
+  <p>Puedes pedir que actualicemos o eliminemos tus datos en cualquier momento escribiendo a <a href="mailto:talento@filomena.studio">talento@filomena.studio</a>.</p>
+  <div class="btns single"><button class="primary" onclick="this.closest('dialog').close()">Entendido</button></div>
+</dialog>
+
+<script>
+  // ⬇️ Pega aquí la URL de tu Apps Script (Implementar → Aplicación web). Es la misma para los 3 formularios.
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwM-Gyq4pVRESmQUGBZ2V6C6qT83rEe5eFdeXgiOj2VIoqBrep-8RAjMA6wnzS7IBXo/exec";
+
+  const form = document.getElementById('form');
+  const steps = [...form.querySelectorAll('.step')];
+  const bars = [...document.querySelectorAll('.progress span')];
+  let current = 0;
+
+  function show(i){
+    steps[current].classList.remove('active');
+    current = i;
+    steps[current].classList.add('active');
+    bars.forEach((b,k)=>b.classList.toggle('on', k<=Math.min(i,2)));
+    document.querySelector('.progress').style.display = i===3 ? 'none' : 'flex';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function setErr(el, bad){
+    const err = el.closest('.field')?.querySelector('.err');
+    el.classList.toggle('invalid', bad);
+    if(err) err.classList.toggle('show', bad);
+  }
+
+  function validate(step){
+    let first = null;
+    step.querySelectorAll('input[required]:not([type=checkbox]),textarea[required],input[type=url]:not([required])').forEach(el=>{
+      el.value = el.value.trim();
+      const bad = (el.required && el.value==='') || !el.checkValidity();
+      setErr(el, bad);
+      if(bad && !first) first = el;
+    });
+    const terms = step.querySelector('input[name=terminos]');
+    if(terms){
+      document.getElementById('termsErr').classList.toggle('show', !terms.checked);
+      if(!terms.checked && !first) first = terms;
+    }
+    step.querySelectorAll('.chips[data-required]').forEach(g=>{
+      const bad = !g.querySelector('input:checked');
+      g.nextElementSibling.classList.toggle('show', bad);
+      if(bad && !first) first = g;
+    });
+    if(first){ first.scrollIntoView({behavior:'smooth',block:'center'}); if(first.focus) first.focus({preventScroll:true}); }
+    return !first;
+  }
+
+  form.addEventListener('input', e=>{
+    if(e.target.classList.contains('invalid') && e.target.checkValidity() && e.target.value.trim()) setErr(e.target, false);
+  });
+  form.addEventListener('change', e=>{
+    if(e.target.name==='terminos' && e.target.checked) document.getElementById('termsErr').classList.remove('show');
+    const g = e.target.closest('.chips'); if(g) g.nextElementSibling.classList.remove('show');
+  });
+
+  form.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>{ if(validate(steps[current])) show(current+1); });
+  form.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show(current-1));
+
+  // Sliders
+  document.querySelectorAll('.slider').forEach(s=>{
+    const range = s.querySelector('input'), bubble = s.querySelector('.bubble');
+    const paint = ()=>{
+      const p = (range.value - range.min) / (range.max - range.min);
+      range.style.setProperty('--p', (p*100)+'%');
+      bubble.textContent = range.value;
+      bubble.style.left = `calc(${p*100}% + ${12 - p*24}px)`;
+    };
+    range.addEventListener('input', paint); paint();
+  });
+
+  // Términos
+  document.querySelectorAll('.openTerms').forEach(a=>a.onclick = e=>{ e.preventDefault(); document.getElementById('terms').showModal(); });
+
+  // Envío
+  form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    if(!validate(steps[current])) return;
+    const fd = new FormData(form);
+    if(fd.get('website')) return; // bot
+    const data = new URLSearchParams();
+    const keys = [...new Set([...fd.keys()])].filter(k=>k!=='website');
+    keys.forEach(k=>data.append(k, fd.getAll(k).join(', ')));
+    data.append('formulario', form.dataset.form);
+    data.append('origen', location.href);
+
+    const btn = document.getElementById('submitBtn'), btnHTML = btn.innerHTML;
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    document.getElementById('sendErr').classList.remove('show');
+    try{
+      await fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', body:data});
+      document.getElementById('firstName').textContent = fd.get('nombre').trim().split(' ')[0];
+      show(3);
+    }catch(err){
+      document.getElementById('sendErr').classList.add('show');
+      btn.disabled = false; btn.innerHTML = btnHTML;
+    }
+  });
+</script>
+</body>
+</html>
